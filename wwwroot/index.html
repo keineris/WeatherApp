@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- служебные настройки страницы: кодировка, масштаб, заголовок и стили -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Погода в городах</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- шапка: название сервиса и краткое описание -->
+    <header class="header">
+        <h1 class="header__title">Погода в городах</h1>
+        <p class="header__hint">Текущая погода и прогноз на 5 дней</p>
+    </header>
+
+    <main class="main">
+        <!-- блок поиска: форма отправляется кнопкой "Найти" или клавишей Enter -->
+        <form id="search-form" class="search">
+            <input id="city-input" class="search__input" type="text"
+                   placeholder="Введите город, например Москва" autocomplete="off">
+            <button class="search__button" type="submit">Найти</button>
+        </form>
+
+        <!-- подсказки: сюда скрипт выводит найденные города, hidden скрывает список -->
+        <ul id="suggestions" class="suggestions" hidden></ul>
+
+        <!-- строка сообщений: загрузка, ошибки и подсказки пользователю -->
+        <p id="status" class="status" role="status"></p>
+
+        <!-- история: последние пять городов, сохраненные в localStorage -->
+        <section id="history-block" class="history" hidden>
+            <h2 class="history__title">Последние города</h2>
+            <div id="history" class="history__list"></div>
+        </section>
+
+        <!-- блок погоды: скрыт, пока пользователь не выбрал город -->
+        <section id="weather" class="weather" hidden>
+            <!-- название выбранного города -->
+            <h2 id="city-title" class="weather__city"></h2>
+
+            <!-- текущая погода: иконка, температура, описание, влажность и ветер -->
+            <div class="current">
+                <div class="current__main">
+                    <span id="current-icon" class="current__icon"></span>
+                    <span id="current-temp" class="current__temp"></span>
+                </div>
+                <p id="current-desc" class="current__desc"></p>
+
+                <dl class="current__props">
+                    <!-- влажность -->
+                    <div class="current__prop">
+                        <dt>Влажность</dt>
+                        <dd id="current-humidity"></dd>
+                    </div>
+                    <!-- скорость ветра -->
+                    <div class="current__prop">
+                        <dt>Ветер</dt>
+                        <dd id="current-wind"></dd>
+                    </div>
+                </dl>
+            </div>
+
+            <!-- прогноз: пять карточек, которые строит javascript -->
+            <h3 class="forecast__title">Прогноз на 5 дней</h3>
+            <div id="forecast" class="forecast"></div>
+        </section>
+    </main>
+
+    <!-- ссылка на источник данных -->
+    <footer class="footer">
+        Данные предоставлены сервисом
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+    </footer>
+
+    <!-- скрипт подключаем в конце, когда все элементы страницы уже созданы -->
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+/* общие настройки: цвета, шрифт, фон */
+
+/* переменные с цветами: задаются один раз и используются во всех правилах */
+:root {
+    --bg: #eef2f7;
+    --surface: #ffffff;
+    --text: #1c2430;
+    --muted: #66717f;
+    --accent: #2f6fed;
+    --border: #dde3ec;
+    --error: #c62828;
+    --success: #2e7d32;
+}
+
+/* padding и border входят в ширину элемента, ничего не вылезает за границы */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+}
+
+/* шапка страницы */
+
+.header {
+    padding: 24px 20px;
+    background: #1f3a6e;
+    color: #ffffff;
+}
+
+.header__title {
+    margin: 0;
+    font-size: 26px;
+}
+
+.header__hint {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: #c8d6ef;
+}
+
+/* основная колонка и подвал */
+
+.main {
+    max-width: 960px;
+    margin: 24px auto;
+    padding: 0 20px;
+}
+
+.footer {
+    max-width: 960px;
+    margin: 0 auto 30px;
+    padding: 0 20px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+    .footer a {
+        color: var(--accent);
+    }
+
+/* строка поиска */
+
+.search {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.search__input {
+    flex: 1;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+    background: var(--surface);
+}
+
+    .search__input:focus {
+        outline: none;
+        border-color: var(--accent);
+    }
+
+.search__button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .search__button:disabled {
+        background: #9db4e8;
+        cursor: default;
+    }
+
+/* список найденных городов */
+
+.suggestions {
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+    .suggestions li + li {
+        border-top: 1px solid var(--border);
+    }
+
+    .suggestions button {
+        display: block;
+        width: 100%;
+        padding: 11px 14px;
+        border: none;
+        background: transparent;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+    }
+
+        .suggestions button:hover {
+            background: #f2f6fd;
+        }
+
+/* сообщения о загрузке и ошибках */
+
+.status {
+    min-height: 20px;
+    margin: 8px 0 16px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.status--error {
+    color: var(--error);
+}
+
+.status--success {
+    color: var(--success);
+}
+
+/* история последних городов */
+
+.history {
+    margin-bottom: 16px;
+}
+
+.history__title {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.history__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.history__item {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+    .history__item:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+    }
+
+/* текущая погода */
+
+.weather__city {
+    margin: 0 0 12px;
+    font-size: 20px;
+}
+
+.current {
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.current__main {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.current__icon {
+    font-size: 46px;
+    line-height: 1;
+}
+
+.current__temp {
+    font-size: 44px;
+    font-weight: 600;
+}
+
+.current__desc {
+    margin: 8px 0 16px;
+    color: var(--muted);
+}
+
+.current__props {
+    display: flex;
+    gap: 28px;
+    margin: 0;
+}
+
+.current__prop dt {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.current__prop dd {
+    margin: 2px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* прогноз на 5 дней */
+
+.forecast__title {
+    margin: 22px 0 10px;
+    font-size: 16px;
+}
+
+.forecast {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.forecast__day {
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+.forecast__date {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.forecast__icon {
+    display: block;
+    margin: 8px 0;
+    font-size: 28px;
+}
+
+.forecast__temp {
+    margin: 0;
+    font-weight: 600;
+}
+
+.forecast__desc {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* планшет и телефон */
+
+@media (max-width: 760px) {
+    .forecast {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    .header {
+        padding: 18px 14px;
+    }
+
+    .header__title {
+        font-size: 21px;
+    }
+
+    .main {
+        margin-top: 16px;
+        padding: 0 14px;
+    }
+
+    /* поле и кнопка встают друг под другом */
+    .search {
+        flex-direction: column;
+    }
+
+    .forecast {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .current__temp {
+        font-size: 36px;
+    }
+
+    .current__props {
+        gap: 18px;
+    }
+}
